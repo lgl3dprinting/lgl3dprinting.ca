@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGL 3D Printing — Custom 3D Printing in Burlington, Ontario</title>
+<meta name="description" content="Personalized desk name plates, keychains, cable clips, gifts and custom 3D prints made to order in Burlington, Ontario.">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0a;--card:#161616;--line:#2a2a2a;--text:#f5f1e8;--muted:#b8b2a6;--orange:#ff6a00}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;border-radius:10px}
+.brand b{font-size:20px;letter-spacing:.5px}.brand b span{color:var(--orange)}
+.brand small{display:block;color:var(--muted);letter-spacing:2px;font-size:10px}
+nav.links{display:flex;gap:22px;align-items:center;font-weight:600}
+.btn{display:inline-block;background:var(--orange);color:#111;font-weight:800;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:56px 0 40px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.kicker{color:var(--orange);letter-spacing:2.5px;font-weight:800;font-size:13px}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.02;margin:14px 0;text-transform:uppercase}
+h1 span{color:var(--orange)}
+.lead{color:var(--muted);font-size:19px;max-width:34em}
+.cta{display:flex;gap:14px;margin:26px 0;flex-wrap:wrap}
+.ticks{color:var(--muted);list-style:none}.ticks li{margin:6px 0}.ticks li:before{content:"▸ ";color:var(--orange)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.panel h2{font-size:17px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.plate{background:#fff8ee;border-radius:16px;padding:26px 18px;text-align:center}
+.plate-inner{border:4px solid var(--orange);border-radius:14px;padding:30px 10px}
+.plate-name{font-size:clamp(34px,5vw,52px);font-weight:900;letter-spacing:2px;color:var(--orange);word-break:break-word}
+label{display:block;font-weight:700;margin:18px 0 8px}
+input,select,textarea{width:100%;background:#0f0f0f;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;font-size:16px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch.sel{outline:3px solid var(--orange);outline-offset:2px}
+.panel .btn{width:100%;margin-top:22px}
+section{padding:44px 0}
+h2.sec{font-size:34px;text-transform:uppercase;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin-bottom:8px}.card p{color:var(--muted)}
+.price{color:var(--orange);font-weight:800;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step b{color:var(--orange);font-size:28px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){form .row{grid-template-columns:1fr}nav.links{display:none}}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}
+.msg{margin-top:14px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><img src="logo.png" alt="LGL 3D Printing logo"><span><b>LGL <span>3D PRINTING</span></b><small>BURLINGTON, ONTARIO</small></span></a>
+<nav class="links"><a href="#products">Products</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="btn" href="#order">Request an order</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<div>
+<p class="kicker">CUSTOM 3D PRINTING · BURLINGTON, ONTARIO</p>
+<h1>Your name, printed <span>layer</span> by layer.</h1>
+<p class="lead">Personalized desk plates, keychains, cable clips, gifts, and one-off prints — designed with you and printed locally in Burlington.</p>
+<div class="cta"><a class="btn" href="#order">Start an order request</a><a class="btn ghost" href="#products">See products</a></div>
+<ul class="ticks"><li>Made to order in Burlington, Ontario</li><li>Your name, your colours</li><li>No payment until we confirm your design and price by email</li></ul>
+</div>
+<div class="panel">
+<h2>Try it: preview your desk plate</h2>
+<div class="plate" id="plate"><div class="plate-inner" id="plateInner"><div class="plate-name" id="plateName">YOUR NAME</div></div></div>
+<label for="pname">Name on the plate</label>
+<input id="pname" maxlength="24" placeholder="Type a name">
+<label>Base colour: <span id="baseLabel">White</span></label>
+<div class="swatches" id="baseSw"></div>
+<label>Lettering colour: <span id="letLabel">Orange</span></label>
+<div class="swatches" id="letSw"></div>
+<button class="btn" id="reqPlate">Request this plate — from $34.99 CAD</button>
+</div>
+</div>
+
+<section id="products">
+<h2 class="sec">Products</h2>
+<p class="sub">Everything is printed to order. Prices in CAD; local pickup in Burlington or shipping across Canada.</p>
+<div class="grid">
+<div class="card"><h3>Personalized desk name plate</h3><p>Your name raised in bold lettering, your colours. Approx. 180 × 55 mm.</p><p class="price">From $34.99</p></div>
+<div class="card"><h3>Name keychain</h3><p>A pocket-size version of your name plate for keys, bags and backpacks.</p><p class="price">Price on request</p></div>
+<div class="card"><h3>Cable clips</h3><p>Keep desk cables tidy — personalized sets available.</p><p class="price">Price on request</p></div>
+<div class="card"><h3>Gifts &amp; ornaments</h3><p>Personalized ornaments, gift tags and pen holders for family and friends.</p><p class="price">Price on request</p></div>
+<div class="card"><h3>Custom prints</h3><p>Have an idea or a file? Tell us what you need and we will quote it.</p><p class="price">Price on request</p></div>
+</div>
+</section>
+
+<section id="how">
+<h2 class="sec">How it works</h2>
+<p class="sub">Simple, local, and personal.</p>
+<div class="steps">
+<div class="card step"><b>1</b><h3>Tell us your idea</h3><p>Send an order request below with the name, colours and details.</p></div>
+<div class="card step"><b>2</b><h3>We confirm by email</h3><p>We reply with the design, price and timing. No payment until you approve.</p></div>
+<div class="card step"><b>3</b><h3>We print it</h3><p>Printed to order in Burlington, usually ready in 3–5 business days.</p></div>
+<div class="card step"><b>4</b><h3>Pickup or shipping</h3><p>Pick up locally in Burlington or have it shipped across Canada.</p></div>
+</div>
+</section>
+
+<section id="order">
+<h2 class="sec">Request an order</h2>
+<p class="sub">No payment now — we confirm design and price by email first.</p>
+<form id="orderForm" class="panel">
+<div class="row">
+<div><label for="fname">Your name</label><input id="fname" name="name" required></div>
+<div><label for="femail">Your email</label><input id="femail" name="email" type="email" required></div>
+</div>
+<div class="row">
+<div><label for="fproduct">Product</label>
+<select id="fproduct" name="product">
+<option>Personalized desk name plate</option><option>Name keychain</option><option>Cable clips</option><option>Gifts &amp; ornaments</option><option>Custom print</option>
+</select></div>
+<div><label for="fqty">Quantity</label><input id="fqty" name="quantity" type="number" min="1" value="1"></div>
+</div>
+<label for="fpers">Personalization (name / text exactly as it should print)</label>
+<input id="fpers" name="personalization">
+<label for="fcolours">Colours</label>
+<input id="fcolours" name="colours" placeholder="e.g. black base, orange lettering">
+<label for="fnotes">Notes</label>
+<textarea id="fnotes" name="notes" rows="4"></textarea>
+<button class="btn" type="submit">Send order request</button>
+<p class="msg" id="formMsg"></p>
+</form>
+</section>
+
+<section id="contact">
+<h2 class="sec">Contact</h2>
+<p class="sub">Email <a href="mailto:lgl3dprinting@gmail.com" style="color:var(--orange);font-weight:700">lgl3dprinting@gmail.com</a> · Burlington, Ontario<br>
+Instagram &amp; TikTok: <a href="https://www.instagram.com/lgl3dprinting" style="color:var(--orange);font-weight:700">@lgl3dprinting</a> · <a href="https://www.tiktok.com/@lgl3dprinting" style="color:var(--orange);font-weight:700">@lgl3dprinting</a></p>
+</section>
+</main>
+<footer><div class="wrap">© 2026 LGL 3D Printing · Burlington, Ontario · lgl3dprinting.ca</div></footer>
+
+<script>
+const COLOURS=[["Black","#111111"],["White","#fff8ee"],["Orange","#ff6a00"],["Red","#d92b2b"],["Blue","#2563eb"],["Green","#1d9e57"],["Purple","#7c3aed"],["Pink","#ec4899"],["Yellow","#f5c518"],["Grey","#9aa0a6"]];
+let base=COLOURS[1],letter=COLOURS[2];
+function swatches(el,cb,sel){COLOURS.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="swatch"+(c===sel?" sel":"");b.style.background=c[1];b.title=c[0];b.setAttribute("aria-label",c[0]);b.onclick=()=>{cb(c);[...el.children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};el.appendChild(b)})}
+function render(){
+ document.getElementById("plate").style.background=base[1];
+ document.getElementById("plateInner").style.borderColor=letter[1];
+ const n=document.getElementById("plateName");
+ n.style.color=letter[1];
+ n.textContent=(document.getElementById("pname").value.trim()||"YOUR NAME").toUpperCase();
+ document.getElementById("baseLabel").textContent=base[0];
+ document.getElementById("letLabel").textContent=letter[0];
+}
+swatches(document.getElementById("baseSw"),c=>{base=c;render()},base);
+swatches(document.getElementById("letSw"),c=>{letter=c;render()},letter);
+document.getElementById("pname").addEventListener("input",render);render();
+document.getElementById("reqPlate").onclick=()=>{
+ document.getElementById("fpers").value=document.getElementById("pname").value.trim();
+ document.getElementById("fcolours").value=base[0]+" base, "+letter[0]+" lettering";
+ document.getElementById("order").scrollIntoView({behavior:"smooth"});
+};
+document.getElementById("orderForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("formMsg");msg.textContent="Sending…";
+ const data=Object.fromEntries(new FormData(e.target).entries());
+ data._subject="New LGL 3D Printing order request";
+ try{
+  const r=await fetch("https://formsubmit.co/ajax/lgl3dprinting@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error();
+  msg.textContent="Thanks! Your request was sent — we will reply by email to confirm design and price.";
+  e.target.reset();
+ }catch(_){
+  const body=encodeURIComponent(Object.entries(data).map(([k,v])=>k+": "+v).join("\n"));
+  msg.innerHTML='Sending failed — please email us directly: <a style="color:var(--orange)" href="mailto:lgl3dprinting@gmail.com?subject=Order%20request&body='+body+'">lgl3dprinting@gmail.com</a>';
+ }
+});
+</script>
+</body>
+</html>
